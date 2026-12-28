@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>あなたの月を調べる｜Lunation Necklace – Sii &amp; CRAFTS</title>
+<meta name="claude:search" content="生年月日を入れると、生まれた日の月の形（月相）がわかるページ。Sii &amp; CRAFTSの月のネックレス「Lunation Necklace」の7つの月に対応し、日本語と英語で月の名前と一言を表示します。藍色と金色の落ち着いたデザインで、月齢や月相占星術の月の名前の早見ツールに近いものです。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+:root{--bg:#FBF8F1;--ink:#1B2547;--sub:#4A5272;--gold:#8A6F2A;--card:#fff;--line:#C9A24B;--dk:#26315A;--lit:#C9A24B;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A36;--ink:#F1EAD6;--sub:#B9BFD6;--gold:#D9B45C;--card:#1B2547;--line:#C9A24B;--dk:#0E1530}}
+:root[data-theme="dark"]{--bg:#121A36;--ink:#F1EAD6;--sub:#B9BFD6;--gold:#D9B45C;--card:#1B2547;--line:#C9A24B;--dk:#0E1530}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+.brand{font-size:12px;letter-spacing:.25em;color:var(--gold);text-align:center}
+h1{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:26px;text-align:center;margin:6px 0 0;letter-spacing:.08em}
+.en{color:var(--sub);font-size:13px}
+.lead{text-align:center;margin:10px 0 22px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:13px;font-weight:500;margin-top:12px}
+label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;margin-top:16px;padding:13px;font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--line);color:#1B2547;cursor:pointer;letter-spacing:.1em}
+.hint{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+#res{margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+.card svg{width:92px;height:92px}
+.days{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.06em;margin-top:6px}
+.nm{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:32px;font-weight:700;margin:2px 0 0}
+.yomi{font-size:12px;color:var(--sub)}
+.kata{margin-top:6px;font-size:15px}.ename{font-size:13px;font-style:italic;color:var(--sub)}
+.ichi{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:19px;margin-top:16px;line-height:1.6}
+.ichie{font-size:13px;color:var(--sub)}
+.note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;text-align:left}
+.warn{margin-top:12px;font-size:12.5px;color:var(--gold);text-align:left}
+.age{font-size:12px;color:var(--sub);margin-top:14px}
+footer{margin-top:26px;font-size:11.5px;color:var(--sub);line-height:1.6}
+footer b{color:var(--gold);font-weight:500}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Sii &amp; CRAFTS</div>
+<h1>あなたの月を調べる</h1>
+<div class="en" style="text-align:center">Find your moon</div>
+<p class="lead">生まれた日の月の形がわかります。<br><span class="en">Enter a birth date to find the moon phase of that day.</span></p>
+<form id="f" novalidate>
+ <label for="d">生年月日 <span class="en">Date of birth</span></label>
+ <input id="d" type="date" min="1900-01-01" max="2099-12-31" required>
+ <div class="row">
+  <div><label for="t">生まれた時刻（任意） <span class="en">Time (optional)</span></label><input id="t" type="time"></div>
+  <div><label for="z">タイムゾーン <span class="en">Time zone</span></label>
+   <select id="z"><option value="9" selected>日本 / Japan (UTC+9)</option><option value="8">中国・台湾 / China, Taiwan (UTC+8)</option><option value="7">タイ / Thailand (UTC+7)</option><option value="10">オーストラリア東部 (UTC+10)</option><option value="1">中央ヨーロッパ / CET (UTC+1)</option><option value="0">英国 / UK, UTC (UTC+0)</option><option value="-5">米国東部 / US East (UTC-5)</option><option value="-6">米国中部 / US Central (UTC-6)</option><option value="-8">米国西部 / US West (UTC-8)</option><option value="-10">ハワイ / Hawaii (UTC-10)</option></select></div>
+ </div>
+ <div class="hint">時刻がわからない場合は、空欄で大丈夫です（正午で計算します）。夏時間のある地域では、標準時で選んでください。<br><span class="en">Leave the time blank if unknown (noon is used). Choose standard time, not daylight saving time.</span></div>
+ <button type="submit">調べる / Find my moon</button>
+</form>
+<div id="res" aria-live="polite"></div>
+<footer>
+ <b>月の分け方：</b>月齢（新月からの日数）で、0〜3日、4〜6日、7〜10日、11〜14日、15〜18日、19〜22日、23〜25日、26〜29日の8つに分けています。新月は、満月のネックレスの裏側です。月齢は、生まれた時刻の太陽と月の位置から計算した目安です。<br>
+ <span class="en">Phases follow the moon's age in days (0–3, 4–6, 7–10, 11–14, 15–18, 19–22, 23–25, 26–29). The New Moon is the reverse side of the Full Moon necklace. The age is calculated from the positions of the sun and moon at the time of birth.</span><br><br>
+ © Sii &amp; CRAFTS　月の名前と分け方は、鏡リュウジ『鏡リュウジのルネーション占星術』を参考にしています。
+</footer>
+</main>
+<script>
+const RAD = Math.PI / 180;
+const norm = x => { x %= 360; return x < 0 ? x + 360 : x; };
+const TERMS = [[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689]];
+function sunLon(T) {
+  const L0 = 280.46646 + 36000.76983 * T, M = (357.52911 + 35999.05029 * T) * RAD;
+  const C = (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+  return norm(L0 + C);
+}
+function moonLon(T) {
+  const Lp = 218.3164477 + 481267.88123421 * T, D = (297.8501921 + 445267.1114034 * T) * RAD,
+    M = (357.5291092 + 35999.0502909 * T) * RAD, Mp = (134.9633964 + 477198.8675055 * T) * RAD,
+    F = (93.2720950 + 483202.0175233 * T) * RAD, E = 1 - 0.002516 * T - 0.0000074 * T * T;
+  let s = 0;
+  for (const [d, m, mp, f, c] of TERMS) s += c * Math.pow(E, Math.abs(m)) * Math.sin(d * D + m * M + mp * Mp + f * F);
+  const A1 = (119.75 + 131.849 * T) * RAD, A2 = (53.09 + 479264.290 * T) * RAD;
+  s += 3958 * Math.sin(A1) + 1962 * Math.sin((Lp - 93.2720950 - 483202.0175233 * T) * RAD) + 318 * Math.sin(A2);
+  return norm(Lp + s / 1e6);
+}
+function elong(ms) { const T = (ms / 86400000 + 2440587.5 - 2451545) / 36525; return norm(moonLon(T) - sunLon(T)); }
+function moonAge(ms) {
+  const DAY = 86400000, RATE = 12.19;
+  let t = ms - elong(ms) / RATE * DAY;
+  for (let i = 0; i < 10; i++) { let e = elong(t); if (e > 180) e -= 360; t -= e / RATE * DAY; }
+  return (ms - t) / DAY;
+}
+function phaseIndex(age) {
+  const a = Math.floor(age);
+  return a <= 3 ? 0 : a <= 6 ? 1 : a <= 10 ? 2 : a <= 14 ? 3 : a <= 18 ? 4 : a <= 22 ? 5 : a <= 25 ? 6 : 7;
+}
+
+const P=[
+{d:"0–3",jp:"新月",y:"しんげつ",k:"ニュームーン",e:"New Moon",i:"新しいことへの挑戦、純粋なパワー",ie:"Taking on something new, with pure energy",il:0,w:1,n:["新月は、満月のネックレスの裏側です。","The New Moon is the reverse side of the Full Moon necklace."]},
+{d:"4–6",jp:"三日月",y:"みかづき",k:"クレセントムーン",e:"Crescent Moon",i:"好奇心と、愛嬌",ie:"Curiosity and charm",il:.18,w:1},
+{d:"7–10",jp:"上弦の月",y:"じょうげんのつき",k:"ファーストクオーター",e:"First Quarter",i:"光と影、立ち向かう力",ie:"Light and shadow, and the will to face both",il:.5,w:1},
+{d:"11–14",jp:"十三夜月",y:"じゅうさんやづき",k:"ギバウスムーン",e:"Gibbous Moon",i:"未完の美しさと、高みを目指す力",ie:"Unfinished beauty, and the drive to rise",il:.8,w:1,n:["沖縄では、満月よりも十三夜の月を愛でる、八重山の古謡「月ぬ美（かい）しゃ」が知られています。","In Okinawa, a Yaeyama folk song, “月ぬ美しゃ”, is known for praising the thirteenth-night moon above the full moon."]},
+{d:"15–18",jp:"満月",y:"まんげつ",k:"フルムーン",e:"Full Moon",i:"華やかなムードとアピール力、陰の努力",ie:"Glamour, presence, and the quiet effort behind it",il:1,w:1,n:["沖縄では、満月を「うふづき（大月）」と呼びます。","In Okinawa, the full moon is called “ufuzuki” (the great moon)."]},
+{d:"19–22",jp:"更待月",y:"ふけまちづき",k:"ディセミネイティングムーン",e:"Disseminating Moon (Waning Gibbous)",i:"慈愛に満ちた心",ie:"A heart full of compassion",il:.8,w:0},
+{d:"23–25",jp:"下弦の月",y:"かげんのつき",k:"サードクオーター",e:"Third Quarter",i:"本物を見極める、大人の落ち着き",ie:"Calm maturity and a discerning eye",il:.5,w:0},
+{d:"26–29",jp:"有明月",y:"ありあけづき",k:"バルサミックムーン",e:"Balsamic Moon (Waning Crescent)",i:"ミステリアスな魅力",ie:"Mysterious allure",il:.18,w:0}];
+function icon(il,w){const r=10,pts=[];for(let i=0;i<=30;i++){const t=Math.PI*i/30;pts.push([r*Math.sin(t),-r*Math.cos(t)])}
+ for(let i=30;i>=0;i--){const t=Math.PI*i/30;pts.push([r*Math.sin(t)*(1-2*il),-r*Math.cos(t)])}
+ const dd="M "+pts.map(p=>(w?p[0]:-p[0]).toFixed(2)+","+p[1].toFixed(2)).join(" L ")+" Z";
+ return '<svg viewBox="-11 -11 22 22" role="img" aria-label="moon"><circle r="10" fill="var(--dk)" stroke="var(--lit)" stroke-width=".7"/>'+(il>0?'<path d="'+dd+'" fill="var(--lit)"/>':'')+'</svg>'}
+function ms(date,time,off){const [y,m,d]=date.split("-").map(Number);let h=12,mi=0;if(time){[h,mi]=time.split(":").map(Number)}
+ return Date.UTC(y,m-1,d,h,mi)-off*3600000}
+document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
+ const date=document.getElementById("d").value,time=document.getElementById("t").value,off=Number(document.getElementById("z").value),res=document.getElementById("res");
+ if(!date){res.innerHTML='<div class="warn">生年月日を入れてください。<br><span class="en">Please enter a date of birth.</span></div>';return}
+ const t=ms(date,time,off),age=moonAge(t),ix=phaseIndex(age),p=P[ix];
+ let warn="";
+ if(!time){const a0=phaseIndex(moonAge(ms(date,"00:00",off))),a1=phaseIndex(moonAge(ms(date,"23:59",off)));
+  if(a0!==a1){const o=ix===a0?a1:a0;warn='<div class="warn">この日は、日のなかで月が「'+P[a0].jp+'」から「'+P[a1].jp+'」に変わる日です。生まれた時刻がわかれば、入力すると正確になります。<br><span class="en">The moon changes phase on this day ('+P[a0].e+' → '+P[a1].e+'). Enter the time of birth for an exact result.</span></div>'}}
+ const note=p.n?'<div class="note">'+p.n[0]+'<br><span class="en">'+p.n[1]+'</span></div>':'';
+ res.innerHTML='<div class="card">'+icon(p.il,p.w)+'<div class="days">月齢 '+p.d+'</div><div class="nm">'+p.jp+'</div><div class="yomi">'+p.y+'</div><div class="kata">'+p.k+'</div><div class="ename">'+p.e+'</div><div class="ichi">'+p.i+'</div><div class="ichie">'+p.ie+'</div><div class="age">あなたの月齢：'+age.toFixed(1)+'　<span class="en">Moon age: '+age.toFixed(1)+' days</span></div>'+note+warn+'</div>';
+ res.scrollIntoView({behavior:"smooth",block:"nearest"})});
+</script>
+</body>
+</html>
